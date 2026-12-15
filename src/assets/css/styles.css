@@ -772,6 +772,111 @@ p {
   border-radius: var(--radius-sm);
 }
 
+/* ---- Directory feedback -------------------------------------------------- */
+.feedback-form {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 1rem + 2vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.feedback-form__row {
+  display: grid;
+  gap: 1.25rem;
+}
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+}
+.form-field label {
+  font-weight: 700;
+}
+.form-field label span {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.7rem 0.85rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.form-field textarea {
+  min-height: 9rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 1px;
+  border-color: var(--teal);
+}
+.form-field__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.feedback-form__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.feedback-form__consent input {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.3rem;
+  accent-color: var(--teal);
+}
+.feedback-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.feedback-form__actions .figure-note {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+.feedback-form__trap {
+  position: absolute !important;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-status {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.form-status--error {
+  border-left-color: var(--clay);
+  background: var(--clay-tint);
+}
+@media (min-width: 42rem) {
+  .feedback-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* ---- Doctor finder ------------------------------------------------------- */
 .finder__controls {
   position: sticky;

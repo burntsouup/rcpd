@@ -13,15 +13,18 @@
   <meta name="description" content="{{ metaDescription }}">
   <meta name="author" content="{{ site.author }}">
   <link rel="canonical" href="{{ canonical }}">
+  {%- if noindex %}
+  <meta name="robots" content="noindex,follow">
+  {%- endif %}
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="{{ site.themeColor }}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- Security: with GitHub Pages we can't set HTTP security headers, so the
        Content-Security-Policy is delivered via meta. Scripts are same-origin
-       only; there are no inline scripts or inline event handlers anywhere.
+       only. Directory feedback is the only cross-origin form/fetch destination.
        (frame-ancestors is header-only and ignored in meta, so it's omitted.) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; object-src 'none'; upgrade-insecure-requests">
 
   <!-- Open Graph / social sharing -->
   <meta property="og:type" content="website">

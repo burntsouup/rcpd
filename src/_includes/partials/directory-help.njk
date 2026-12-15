@@ -13,7 +13,7 @@
     <a class="btn btn--ghost" href="{{ site.reddit }}" target="_blank" rel="noopener">Ask on r/noburp</a>
   </div>
   <p class="figure-note">
-    {%- if not site.directoryFeedback.formUrl %}Opens your email app with a short template. {% endif -%}
+    {%- if site.directoryFeedback.formUrl %}Opens a short directory feedback form. {% else %}Opens your email app with a short template. {% endif -%}
     Directory last updated <time datetime="{{ directoryUpdated }}">{{ directoryUpdated | monthYear }}</time>.
     <a href="/about.html#how-we-maintain-it">How we maintain the list</a>.
   </p>

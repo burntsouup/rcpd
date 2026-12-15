@@ -1,0 +1,109 @@
+---
+layout: base.njk
+permalink: /directory-feedback.html
+title: Directory feedback
+metaTitle: "Suggest or Correct an RCPD Doctor Listing"
+description: "Suggest a clinician for the No Burp RCPD doctor directory or report a correction to an existing listing."
+eleventyExcludeFromCollections: true
+noindex: true
+scripts:
+  - /assets/js/directory-feedback.js
+---
+
+<section class="page-head section section--tight">
+  <div class="wrap wrap--narrow">
+    <p class="eyebrow">Doctor directory</p>
+    <h1>Suggest a doctor or report a correction</h1>
+    <p class="lead">
+      This form goes to the people maintaining the directory. Please share only the details
+      needed to verify the clinician or change a listing.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap wrap--narrow">
+    <form
+      class="feedback-form"
+      id="directory-feedback-form"
+      action="{{ site.directoryFeedback.endpoint }}"
+      method="POST"
+      accept-charset="UTF-8"
+      data-contact-email="{{ site.email }}"
+      data-thank-you-url="/directory-feedback-thanks.html">
+      <input type="hidden" name="_subject" id="feedback-subject" value="RCPD directory suggestion">
+      <input class="feedback-form__trap" type="text" name="_gotcha" tabindex="-1"
+        autocomplete="off" aria-hidden="true">
+
+      <div class="form-field">
+        <label for="feedback-kind">What would you like to do?</label>
+        <select id="feedback-kind" name="feedback_type" required>
+          <option value="suggest">Suggest a clinician</option>
+          <option value="report">Correct an existing listing</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="feedback-doctor">Clinician's name</label>
+        <input id="feedback-doctor" name="doctor" type="text" autocomplete="off" required>
+      </div>
+
+      <div class="feedback-form__row">
+        <div class="form-field">
+          <label for="feedback-clinic">Clinic or hospital <span>(optional)</span></label>
+          <input id="feedback-clinic" name="clinic" type="text" autocomplete="organization">
+        </div>
+        <div class="form-field">
+          <label for="feedback-location">City and country</label>
+          <input id="feedback-location" name="location" type="text" autocomplete="address-level2" required>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="feedback-profile">Official profile or clinic page <span>(optional)</span></label>
+        <input id="feedback-profile" name="official_profile" type="url" inputmode="url"
+          placeholder="https://">
+        <p class="form-field__hint">A hospital, clinic, regulator, or professional profile helps us verify the details.</p>
+      </div>
+
+      <div class="form-field">
+        <label for="feedback-message" id="feedback-message-label">How do you know this clinician treats RCPD?</label>
+        <textarea id="feedback-message" name="message" rows="7" required
+          placeholder="For example: they treated you, a clinic profile says they offer the treatment, or another reliable source."></textarea>
+        <p class="form-field__hint" id="feedback-message-hint">
+          You do not need to provide your symptoms or medical history.
+        </p>
+      </div>
+
+      <div class="feedback-form__row">
+        <div class="form-field">
+          <label for="feedback-name">Your name <span>(optional)</span></label>
+          <input id="feedback-name" name="name" type="text" autocomplete="name">
+        </div>
+        <div class="form-field">
+          <label for="feedback-email">Your email <span>(optional)</span></label>
+          <input id="feedback-email" name="email" type="email" autocomplete="email">
+          <p class="form-field__hint">Only include this if you want a reply or follow-up question.</p>
+        </div>
+      </div>
+
+      <label class="feedback-form__consent">
+        <input type="checkbox" name="consent" value="directory-feedback" required>
+        <span>
+          I understand this submission is processed by Formspree and sent to the directory
+          maintainer for the purpose of checking or updating the list.
+        </span>
+      </label>
+
+      <div class="feedback-form__actions">
+        <button class="btn btn--primary" id="feedback-submit" type="submit">Send feedback</button>
+        <p class="figure-note">
+          Prefer email? Write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
+          Please read the <a href="/privacy.html">privacy policy</a>.
+        </p>
+      </div>
+
+      <p class="form-status" id="feedback-status" role="status" aria-live="polite" hidden></p>
+    </form>
+  </div>
+</section>

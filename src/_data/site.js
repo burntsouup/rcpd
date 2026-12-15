@@ -8,14 +8,16 @@ module.exports = {
   lang: "en",
   locale: "en_US",
   author: "Kyle Czernuszka",
-  email: "czernuka@outlook.com",
+  email: "support@noburp.info",
   reddit: "https://www.reddit.com/r/noburp/",
   // Optional donation page, shown as a quiet footer link. Empty = no link.
   supportUrl: "https://buymeacoffee.com/burntsoup",
-  // Where "suggest a doctor" / "report outdated info" links go. Empty formUrl =
-  // pre-filled email to `email`; set it (e.g. a Google Form link) to use a form.
-  // If you switch to a form, update the privacy page to match.
-  directoryFeedback: { formUrl: "" },
+  // Formspree receives directory feedback and emails it to the account's configured inbox.
+  // formUrl is an on-site page; endpoint is public by design and contains no credential.
+  directoryFeedback: {
+    formUrl: "/directory-feedback.html",
+    endpoint: "https://formspree.io/f/moewwreb",
+  },
   themeColor: "#16323d",
   // Other ways people write the site's name; helps search engines connect them to this site.
   alternateNames: ["noburp", "noburp.info", "No Burp RCPD"],

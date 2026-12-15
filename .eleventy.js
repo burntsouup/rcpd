@@ -45,7 +45,17 @@ module.exports = function (eleventyConfig) {
   // report, pass the doctor so the message says which listing is wrong.
   eleventyConfig.addFilter("feedbackHref", (kind, doc) => {
     const { email, directoryFeedback = {} } = site;
-    if (directoryFeedback.formUrl) return directoryFeedback.formUrl;
+    if (directoryFeedback.formUrl) {
+      const params = new URLSearchParams({
+        kind: kind === "report" ? "report" : "suggest",
+      });
+      if (doc) {
+        if (doc.name) params.set("doctor", doc.name);
+        if (doc.location) params.set("location", doc.location);
+      }
+      const separator = directoryFeedback.formUrl.includes("?") ? "&" : "?";
+      return directoryFeedback.formUrl + separator + params.toString();
+    }
 
     let subject, lines;
     if (kind === "report" && doc) {

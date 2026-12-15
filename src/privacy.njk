@@ -4,8 +4,8 @@ permalink: /privacy.html
 title: Privacy
 # Bump only when the policy itself changes, not for wording or template tweaks.
 # Quoted so YAML keeps it a string; unquoted it becomes a Date and shifts by timezone.
-updated: "2026-09-23"
-description: "Privacy policy for No Burp — a static site with no analytics, no cookies, and no tracking."
+updated: "2026-12-15"
+description: "Privacy policy for No Burp — a static educational site with no analytics or advertising; directory feedback is processed by Formspree."
 ---
 
 <section class="page-head section section--tight">
@@ -20,24 +20,29 @@ description: "Privacy policy for No Burp — a static site with no analytics, no
   <div class="wrap wrap--narrow">
     <div class="prose">
       <p class="lead">
-        The short version: this site doesn't track you. There are no ads, no analytics, no
-        cookies, and no accounts. It's a set of static pages and nothing you do here is sent
-        to us or stored.
+        The short version: browsing this site is private and no analytics are used. There are no
+        ads, tracking cookies, or accounts. The one exception is the directory feedback form:
+        if you choose to submit it, the fields you enter are sent to Formspree and then to us.
       </p>
 
       <h2>1. What we collect</h2>
       <p>
-        Nothing automatically. This site has no analytics, no tracking pixels, no cookies, and no
-        contact forms, and it doesn't store anything in your browser.
+        Nothing is collected automatically beyond the basic technical processing a web host needs
+        to deliver a page. This site has no analytics, tracking pixels, advertising cookies, or
+        user accounts, and it doesn't store browsing information in your browser.
       </p>
       <p>
         The directory's &ldquo;Suggest a doctor&rdquo; and &ldquo;Report outdated info&rdquo; links
-        open your own email app with a pre-filled message. Nothing is sent unless you choose to send
-        it. If you do, we receive your email address and whatever you write. We use it only to check
-        and update the directory and, if needed, to reply to you. We never publish your name or email
-        address, and we don't sell or share it. Please don't include health details you don't need
-        to. Emails are handled by our email provider (Microsoft Outlook) under its own privacy terms,
-        and we delete a message on request.
+        open an on-site form. If you submit it, the doctor, location, correction or suggestion, and
+        any optional contact details you provide are processed by
+        <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree</a>
+        and delivered to <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Namecheap forwards
+        that address to the site's Outlook inbox. Formspree may retain the submission and show it
+        in its account dashboard; the current free plan exposes the most recent 30 days there.
+        We use submissions only to verify or update the directory and, if needed, reply to you.
+        We never publish a submitter's name or email address, sell the information, or ask for
+        detailed medical records. Please don't include health or contact information that isn't
+        needed for the directory update.
       </p>
 
       <h2>2. The self-check</h2>
@@ -77,10 +82,9 @@ description: "Privacy policy for No Burp — a static site with no analytics, no
       <h2>6. Your rights &amp; contact</h2>
       <p>
         Laws such as Canada's PIPEDA, the EU/UK GDPR, and the California Consumer Privacy Act give
-        you rights over your personal data. We don't collect any from visitors. The only personal
-        data we hold is what's in emails people choose to send us, plus clinicians' work details in
-        the directory. You can ask us to access, correct, or delete it, or ask a privacy question,
-        by emailing
+        you rights over your personal data. We hold the information visitors choose to submit
+        through Formspree or email, plus clinicians' public work details in the directory. You can
+        ask us to access, correct, or delete information, or ask a privacy question, by emailing
         <a href="mailto:{{ site.email }}">{{ site.email }}</a>. We don't sell or share personal
         data, and we don't use it for advertising. If we ever add something that processes personal
         data &mdash; for example, analytics &mdash; we will update this policy first and describe

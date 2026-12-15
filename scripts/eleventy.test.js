@@ -23,3 +23,17 @@ test("verified dates render as a month and year", () => {
   assert.strictEqual(filters.monthYear("2026-12-15"), "December 2026");
   assert.strictEqual(filters.monthYear("not-a-date"), "");
 });
+
+test("directory feedback links preserve the action and clinician context", () => {
+  assert.strictEqual(
+    filters.feedbackHref("suggest"),
+    "/directory-feedback.html?kind=suggest"
+  );
+  assert.strictEqual(
+    filters.feedbackHref("report", {
+      name: "Dr Jane Smith",
+      location: "Boston, Massachusetts, United States",
+    }),
+    "/directory-feedback.html?kind=report&doctor=Dr+Jane+Smith&location=Boston%2C+Massachusetts%2C+United+States"
+  );
+});
