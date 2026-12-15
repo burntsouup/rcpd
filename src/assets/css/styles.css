@@ -1063,6 +1063,34 @@ p {
 .directory-note__more[open] summary {
   margin-bottom: 0.5rem;
 }
+.directory-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  max-width: 62rem;
+  margin-top: 1.35rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.directory-cta__title {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.directory-cta p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.directory-cta .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
 .finder__controls + .region-nav {
   margin-bottom: 1.5rem;
 }
@@ -1124,6 +1152,13 @@ p {
   color: var(--muted);
 }
 @media (max-width: 36rem) {
+  .directory-cta {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .directory-cta .btn {
+    width: 100%;
+  }
   .finder__controls {
     margin-inline: -0.35rem;
     padding-inline: 0.35rem;

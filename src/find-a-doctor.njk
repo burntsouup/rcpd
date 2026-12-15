@@ -44,10 +44,17 @@ scripts:
       Search {{ doctors.length }} patient-reported RCPD clinicians across
       {{ regions.countryCount }} countries by doctor, clinic, city, state, or country.
     </p>
-    <p class="page-head__aside">
-      Know someone who treats RCPD?
-      <a href="{{ 'suggest' | feedbackHref }}">Suggest a doctor&nbsp;&rarr;</a>
-    </p>
+    <div class="directory-cta" aria-labelledby="directory-cta-title">
+      <div>
+        <h2 class="directory-cta__title" id="directory-cta-title">
+          Know a doctor who treats RCPD, or spot a mistake?
+        </h2>
+        <p>Suggest a clinician, or use &ldquo;Report outdated info&rdquo; on an existing card.</p>
+      </div>
+      <a class="btn btn--primary" href="{{ 'suggest' | feedbackHref }}">
+        Suggest a doctor&nbsp;&rarr;
+      </a>
+    </div>
   </div>
 </section>
 
