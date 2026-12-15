@@ -1,11 +1,18 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+lastmodDeps:
+  - data/doctors.csv
+---
 # No Burp — RCPD (Retrograde Cricopharyngeal Dysfunction) resource
 
 > No Burp (noburp.info) is a free, independent educational resource about Retrograde
 > Cricopharyngeal Dysfunction (RCPD), also known as "no-burp syndrome" — a condition in which the
 > cricopharyngeus muscle fails to relax, leaving a person unable to burp. The site explains the
 > condition, its symptoms, and treatment (most commonly Botox), offers a private in-browser symptom
-> self-check, and maintains a community-compiled directory of clinicians who treat RCPD. It is an
-> educational resource only and is not medical advice.
+> self-check, and maintains a community-compiled directory of {{ regions.total }}
+> patient-reported clinicians in {{ regions.countryCount }} countries. It is an educational
+> resource only and is not medical advice.
 
 ## Key facts about RCPD
 
@@ -30,6 +37,21 @@
   physical damage. Its main burden is on quality of life. It behaves as a lifelong, stable trait
   rather than a progressive disease.
 
+## Trust and maintenance
+
+- Medical information is educational, accompanied by a medical disclaimer, and linked to
+  peer-reviewed sources on the relevant pages.
+- The directory starts with patient reports. Listings are not endorsements and do not guarantee
+  that a clinician currently accepts patients or offers a specific treatment.
+- A clinician's profile/contact details are checked against official public sources where
+  possible. Each listing shows its "Details checked" date; uncertain information is marked and
+  can be reported.
+- The site, author background, evidence approach, and directory maintenance process are explained
+  at https://noburp.info/about.html#how-we-maintain-it.
+- The directory source was last updated
+  {{ "data/doctors.csv" | lastModified | monthYear }}. It is reviewed monthly and updated when
+  official public profile information changes.
+
 ## Pages
 
 - [Home](https://noburp.info/): plain-language overview of RCPD.
@@ -40,6 +62,12 @@
 - [Research](https://noburp.info/research.html): peer-reviewed papers and explainer videos.
 - [Find a doctor](https://noburp.info/find-a-doctor.html): searchable directory of clinicians who treat RCPD.
 - [Doctors by region](https://noburp.info/doctors/): the same directory broken down by country, and by state or province for the US and Canada. Each listing has a "Report outdated info" link, and patients can suggest clinicians who treated them.
+  - [United States](https://noburp.info/doctors/united-states/)
+  - [United Kingdom](https://noburp.info/doctors/united-kingdom/)
+  - [Canada](https://noburp.info/doctors/canada/)
+  - [France](https://noburp.info/doctors/france/)
+  - [Australia](https://noburp.info/doctors/australia/)
+  - [Germany](https://noburp.info/doctors/germany/)
 - [FAQ](https://noburp.info/faq.html): common questions and answers about RCPD.
 - [About](https://noburp.info/about.html): who runs the site and why.
 

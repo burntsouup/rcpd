@@ -24,7 +24,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
-  eleventyConfig.addPassthroughCopy({ "src/llms.txt": "llms.txt" });
   eleventyConfig.addPassthroughCopy({ "src/.nojekyll": ".nojekyll" });
 
   // Rebuild when these change during `npm run dev`.
@@ -34,8 +33,11 @@ module.exports = function (eleventyConfig) {
   // Small helper: strip a phone number down to a tel: href.
   eleventyConfig.addFilter("telHref", (value) => {
     if (!value) return "";
-    const digits = String(value).replace(/[^\d+]/g, "");
-    return digits ? "tel:" + digits : "";
+    const phone = String(value).trim();
+    const extension = phone.match(/\s*(?:ext\.?|extension|x)\s*(\d+)\s*$/i);
+    const base = extension ? phone.slice(0, extension.index) : phone;
+    const digits = base.replace(/[^\d+]/g, "");
+    return digits ? "tel:" + digits + (extension ? ";ext=" + extension[1] : "") : "";
   });
 
   // Link for directory suggestions and corrections: the configured form if there

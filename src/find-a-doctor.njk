@@ -5,50 +5,79 @@ title: Find a doctor
 lastmodDeps:
   - data/doctors.csv
 eleventyComputed:
-  metaTitle: "Find an RCPD Doctor Near You — {{ regions.total }} Specialists Worldwide"
-  description: "Search a community-built directory of {{ regions.total }} clinicians across {{ regions.countryCount }} countries who diagnose and treat RCPD (no-burp syndrome). Browse by country, state, or province."
+  metaTitle: "RCPD Doctors Near You: {{ regions.total }} Specialists Worldwide"
+  description: "Find a doctor who treats RCPD (no-burp syndrome). Search {{ regions.total }} patient-reported clinicians across {{ regions.countryCount }} countries, then confirm treatment with the clinic."
 scripts:
   - /assets/js/doctors.js
 ---
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "{{ site.url }}/find-a-doctor.html#directory",
+  "name": "RCPD doctor directory",
+  "description": "Community-reported clinicians who diagnose and treat RCPD (no-burp syndrome). Listings are not endorsements.",
+  "isPartOf": { "@id": "{{ site.url }}/#website" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": {{ regions.countryCount }},
+    "itemListElement": [
+      {%- for country in regions.listed %}
+      {
+        "@type": "ListItem",
+        "position": {{ loop.index }},
+        "name": {{ country.name | dump | safe }},
+        "url": "{{ site.url }}{{ country.url }}"
+      }{% if not loop.last %},{% endif %}
+      {%- endfor %}
+    ]
+  }
+}
+</script>
 
 <section class="page-head section section--tight">
   <div class="wrap">
     <p class="eyebrow">Directory</p>
     <h1>Find a doctor</h1>
     <p class="lead">
-      A directory of clinicians who diagnose and treat RCPD, compiled by the community. Search
-      by name, clinic, city, state, or country to find someone near you.
-    </p>
-    <p class="page-head__aside">
-      Know a doctor who treats RCPD?
-      <a href="{{ 'suggest' | feedbackHref }}">Suggest a doctor&nbsp;&rarr;</a>
+      Search {{ doctors.length }} patient-reported RCPD clinicians across
+      {{ regions.countryCount }} countries by doctor, clinic, city, state, or country.
     </p>
   </div>
 </section>
 
 <section class="section section--tight">
   <div class="wrap">
-    {% include "partials/directory-note.njk" %}
-
-    <div class="finder__controls">
-      <label class="visually-hidden" for="doctor-search">Search the directory</label>
-      <input
-        class="finder__search"
-        type="search"
-        id="doctor-search"
-        name="doctor-search"
-        placeholder="Search by name, city, state, or country&hellip;"
-        autocomplete="off"
-        spellcheck="false">
-      <p class="finder__count" id="doctor-count" data-total="{{ doctors.length }}">
+    <div class="finder__controls" role="search" aria-label="Search the doctor directory">
+      <label class="finder__label" for="doctor-search">Search by name or location</label>
+      <div class="finder__input-row">
+        <input
+          class="finder__search"
+          type="search"
+          id="doctor-search"
+          name="q"
+          placeholder="Try a country, state, city, clinic, or doctor&hellip;"
+          autocomplete="off"
+          enterkeyhint="search"
+          spellcheck="false"
+          aria-controls="doctor-grid"
+          aria-describedby="doctor-count">
+        <button class="finder__clear" id="doctor-clear" type="button" hidden>Clear</button>
+      </div>
+      <p class="finder__hint">Start broad, then narrow it. For example: Canada, Ontario, Toronto.</p>
+      <p class="finder__count" id="doctor-count" data-total="{{ doctors.length }}"
+         role="status" aria-live="polite" aria-atomic="true">
         {{ doctors.length }} doctors listed
       </p>
     </div>
 
+    {% include "partials/directory-note.njk" %}
+
     <nav class="region-nav" aria-label="Doctors by country">
-      <h2 class="region-nav__title">Browse by country</h2>
+      <h2 class="region-nav__title">Popular countries</h2>
       <ul class="region-nav__list">
-        {%- for country in regions.listed %}{% if loop.index <= 16 %}
+        {%- for country in regions.listed %}{% if loop.index <= 12 %}
         <li><a href="{{ country.url }}">{{ country.name }} <span>{{ country.count }}</span></a></li>
         {%- endif %}{%- endfor %}
         <li><a href="/doctors/">All regions <span>&rarr;</span></a></li>

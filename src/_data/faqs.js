@@ -72,9 +72,9 @@ const items = [
           "<strong>Cricopharyngeal myotomy:</strong> a surgical option that partially divides the muscle, sometimes considered when Botox doesn't provide a durable benefit.",
           "<strong>Self-help measures:</strong> some people find partial relief from posture changes, certain exercises, or limiting carbonation — but these manage symptoms rather than correct the underlying problem.",
         ],
-        extra: `<p><a class="arrow" href="/rcpd-treatment.html">What to expect from treatment, with the research &rarr;</a></p>`,
-  },
+      },
     ],
+    extra: `<p><a class="arrow" href="/rcpd-treatment.html">What to expect from treatment, with the research &rarr;</a></p>`,
   },
   {
     q: "What does the Botox injection do?",

@@ -54,8 +54,16 @@
         "url": "{{ site.url }}/",
         "logo": "{{ site.url }}/assets/img/favicon-192.png?v=2",
         "description": {{ site.description | dump | safe }},
-        "founder": { "@type": "Person", "name": {{ site.author | dump | safe }} },
+        "founder": { "@id": "{{ site.url }}/#founder" },
         "sameAs": [{{ site.reddit | dump | safe }}]
+      },
+      {
+        "@type": "Person",
+        "@id": "{{ site.url }}/#founder",
+        "name": {{ site.author | dump | safe }},
+        "url": "{{ site.url }}/about.html",
+        "description": "Founder of No Burp and a former RCPD patient",
+        "knowsAbout": ["Retrograde cricopharyngeal dysfunction", "RCPD", "No-burp syndrome"]
       },
       {
         "@type": "WebSite",
@@ -65,7 +73,15 @@
         "alternateName": {{ site.alternateNames | dump | safe }},
         "description": {{ site.description | dump | safe }},
         "inLanguage": "{{ site.lang }}",
-        "publisher": { "@id": "{{ site.url }}/#organization" }
+        "publisher": { "@id": "{{ site.url }}/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "{{ site.url }}/find-a-doctor.html?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
       },
       {
         "@type": "{% if isLegal %}WebPage{% else %}MedicalWebPage{% endif %}",
@@ -75,7 +91,10 @@
         "description": {{ metaDescription | dump | safe }},
         "inLanguage": "{{ site.lang }}",
         "isPartOf": { "@id": "{{ site.url }}/#website" },
+        "author": { "@id": "{{ site.url }}/#founder" },
         "publisher": { "@id": "{{ site.url }}/#organization" },
+        "isAccessibleForFree": true,
+        "audience": { "@type": "MedicalAudience", "audienceType": "Patient" },
         "dateModified": "{{ page.inputPath | lastModified(lastmodDeps) }}"{% if not isLegal %},
         "about": { "@id": "{{ site.url }}/#rcpd" }{% endif %}
       }

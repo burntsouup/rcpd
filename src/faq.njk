@@ -2,8 +2,10 @@
 layout: base.njk
 permalink: /faq.html
 title: FAQ
-metaTitle: "RCPD FAQ — What It Is, Symptoms, Causes & Botox Treatment"
-description: "Straight answers about RCPD (no-burp syndrome): what causes it, how it's diagnosed, whether Botox works, how long it lasts, and what to do next."
+lastmodDeps:
+  - src/_data/faqs.js
+metaTitle: "RCPD FAQ: Symptoms, Diagnosis, Botox Treatment & Doctors"
+description: "Clear answers about RCPD (no-burp syndrome): causes, symptoms, diagnosis, Botox success and side effects, how long treatment lasts, and finding a doctor."
 ---
 
 <script type="application/ld+json">
@@ -29,12 +31,19 @@ description: "Straight answers about RCPD (no-burp syndrome): what causes it, ho
 <section class="page-head section section--tight">
   <div class="wrap">
     <p class="eyebrow">FAQ</p>
-    <h1>Questions &amp; answers</h1>
+    <h1>RCPD questions &amp; answers</h1>
     <p class="lead">
-      The basics of RCPD &mdash; what it is, what it feels like, and how it's treated.
-      Still unsure? The <a href="{{ site.reddit }}" target="_blank" rel="noopener">r/noburp</a>
-      community is a good place to ask.
+      <strong>Start with the question you have:</strong> what RCPD is, what the symptoms mean,
+      how doctors recognize it, how Botox treatment works, and what to do next.
     </p>
+    <p class="figure-note">
+      Updated <time datetime="{{ page.inputPath | lastModified }}">{{ page.inputPath | lastModified | monthYear }}</time>
+      &middot; Medical questions should be discussed with a qualified professional.
+    </p>
+    <div class="cluster" style="margin-top:1.25rem">
+      <a class="btn btn--primary" href="/diagnosis.html">Check your symptoms</a>
+      <a class="btn btn--ghost" href="/find-a-doctor.html">Find a doctor</a>
+    </div>
   </div>
 </section>
 

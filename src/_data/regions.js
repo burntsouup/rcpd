@@ -60,7 +60,27 @@ const tally = (list, pick) => {
 
 // Machine-readable list of the clinicians on a page, for search engines and AI assistants.
 function structuredList(entry) {
-  if (entry.doctors.length > MAX_STRUCTURED) return "";
+  if (entry.doctors.length > MAX_STRUCTURED) {
+    if (!entry.subdivisions || !entry.subdivisions.length) return "";
+    const data = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${site.url}${entry.url}#doctors`,
+      name: `RCPD doctor locations in ${entry.place}`,
+      description: `Regional RCPD doctor directories across ${entry.place}. Listings are patient reports, not endorsements.`,
+      numberOfItems: entry.subdivisions.length,
+      itemListElement: entry.subdivisions.map((sub, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "WebPage",
+          name: `RCPD doctors in ${sub.name}`,
+          url: `${site.url}${sub.url}`,
+        },
+      })),
+    };
+    return JSON.stringify(data).replace(/</g, "\\u003c");
+  }
   const data = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -77,6 +97,7 @@ function structuredList(entry) {
         name: d.name,
         url: d.website || undefined,
         telephone: d.phone || undefined,
+        medicalSpecialty: d.specialty || undefined,
         address: {
           "@type": "PostalAddress",
           addressLocality: d.city || undefined,
@@ -104,10 +125,13 @@ module.exports = function () {
     entry.countLabel = clinicians(entry.count);
     entry.specialistsLabel = specialists(entry.count);
     entry.specialties = tally(entry.doctors, (d) => d.specialty);
-    entry.metaTitle = `RCPD Doctors in ${entry.heading} — ${entry.specialistsLabel}`;
+    const browseBy = entry.subdivisions && entry.subdivisions.length
+      ? ` by ${entry.subdivisionLabel}`
+      : "";
+    entry.metaTitle = `RCPD Doctors in ${entry.heading}: ${entry.specialistsLabel}${browseBy}`;
     entry.description =
-      `${entry.countLabel} in ${entry.place} who treat RCPD (no-burp syndrome), reported by patients. ` +
-      `Clinic and contact details for each.`;
+      `Find ${entry.countLabel} in ${entry.place} reported by patients as treating RCPD (no-burp syndrome).` +
+      `${browseBy ? ` Browse by ${entry.subdivisionLabel}.` : ""} Clinic and contact details included.`;
     entry.itemListJson = structuredList(entry);
     return entry;
   };

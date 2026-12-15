@@ -782,14 +782,20 @@ p {
   margin-bottom: 1.5rem;
   border-bottom: 1px solid var(--line);
 }
-.finder__field label {
+.finder__label {
   display: block;
   font-weight: 700;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+.finder__input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6rem;
+  max-width: 38rem;
 }
 .finder__search {
-  width: 100%;
-  max-width: 32rem;
+  min-width: 0;
+  flex: 1 1 auto;
   font-family: var(--font-body);
   font-size: var(--step-0);
   padding: 0.75rem 1rem;
@@ -798,16 +804,37 @@ p {
   background: var(--surface);
   color: var(--ink);
 }
+.finder__clear {
+  flex: 0 0 auto;
+  min-height: 2.9rem;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.finder__clear:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
 .finder__search:focus-visible {
   outline: 3px solid var(--teal);
   outline-offset: 1px;
   border-color: var(--teal);
 }
 .finder__count {
-  margin-top: 0.7rem;
+  margin: 0.35rem 0 0;
   font-size: 0.9rem;
   color: var(--muted);
   font-weight: 700;
+}
+.finder__hint {
+  margin: 0.55rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 .doctor-grid {
   display: grid;
@@ -853,6 +880,11 @@ p {
   border-top: 1px solid var(--line);
   font-weight: 700;
   font-size: 0.92rem;
+}
+.doctor__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
 }
 .doctor__foot {
   display: flex;
@@ -929,6 +961,9 @@ p {
 .finder__controls + .region-nav {
   margin-bottom: 1.5rem;
 }
+.finder__controls + .callout {
+  margin-bottom: 1.5rem;
+}
 .region-nav__title {
   font-size: 1.05rem;
   margin: 0 0 0.75rem;
@@ -982,6 +1017,29 @@ p {
   font-size: 0.9rem;
   font-weight: 400;
   color: var(--muted);
+}
+@media (max-width: 36rem) {
+  .finder__controls {
+    margin-inline: -0.35rem;
+    padding-inline: 0.35rem;
+  }
+  .finder__hint {
+    display: none;
+  }
+  .doctor__links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .doctor__links a {
+    justify-content: center;
+    min-height: 2.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+  }
+  .region-nav__list a {
+    min-height: 2.75rem;
+  }
 }
 
 /* ---- Footer -------------------------------------------------------------- */

@@ -6,8 +6,8 @@
   {% if doc.location %}<p class="doctor__meta">{{ doc.location }}{% if doc.postal %} {{ doc.postal }}{% endif %}</p>{% endif %}
   {% if doc.phone or doc.website %}
   <div class="doctor__links">
-    {% if doc.phone %}<a href="{{ doc.phone | telHref }}">{{ doc.phone }}</a>{% endif %}
-    {% if doc.website %}<a href="{{ doc.website }}" target="_blank" rel="noopener">Visit website</a>{% endif %}
+    {% if doc.phone %}<a href="{{ doc.phone | telHref }}" aria-label="Call {{ doc.name }} at {{ doc.phone }}">{{ doc.phone }}</a>{% endif %}
+    {% if doc.website %}<a href="{{ doc.website }}" target="_blank" rel="noopener" aria-label="Visit the official profile for {{ doc.name }}">Visit website</a>{% endif %}
   </div>
   {% endif %}
   <p class="doctor__foot">
