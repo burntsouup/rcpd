@@ -1,0 +1,121 @@
+<span class="brand__mark" aria-hidden="true">
+  <svg viewBox="0 0 120 120" width="40" height="40" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="brand-logo-clip">
+        <circle cx="60" cy="60" r="59"/>
+      </clipPath>
+    </defs>
+
+    <g clip-path="url(#brand-logo-clip)">
+      <!-- Circular badge background -->
+      <circle cx="60" cy="60" r="60" fill="#0e615c"/>
+
+      <!-- Animated head, neck, hair, ear, brow, closed eye, and mouth -->
+      <g class="brand__head">
+        <!-- Hair silhouette (matching the three soft waves of the original) -->
+        <path fill="#0d2b3f" d="M 39 78
+          C 34 79 29 77 25 74
+          C 17 73 11 66 10 58
+          C 7 52 8 44 13 39
+          C 11 32 15 25 23 23
+          C 27 17 36 13 46 13
+          C 53 13 58 15 61 18
+          C 67 14 75 16 76 23
+          C 77 29 74 34 71 36
+          L 62 29 L 51 45 L 44 69 Z"/>
+
+        <!-- Neck & face profile (continuous along mouth edge; mouth notch cuts cleanly on top) -->
+        <path fill="#fbe5c7" stroke="#0d2b3f" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"
+          d="M 35 89
+             C 37 81 40 74 43 67
+             C 36 68 32 64.5 32 59.5
+             C 32 54.5 36.5 52.5 41.5 55
+             C 43.5 56 44.5 57.5 45.5 58.5
+             C 49 54 51 47 51 41
+             C 56 37 61 32 62 25
+             C 66 26 71 32 72 38
+             C 73 41 73 43 74 45
+             C 77 47 80 48 80 50.5
+             C 80 52.5 78 54 77 55
+             C 78 56.5 78.5 58 77.5 60
+             L 77.5 65.5
+             C 78.5 68 78 72 77 75.5
+             C 76 78 73 79 68 79
+             L 57 79
+             C 55 84 55 91 58 97
+             L 47 97
+             Z"/>
+
+        <!-- Ear inner curve -->
+        <path fill="none" stroke="#0d2b3f" stroke-width="2.2" stroke-linecap="round"
+          d="M 37.5 62 C 37 59 39 58 41 58.5"/>
+
+        <!-- Hair highlight strand -->
+        <path fill="none" stroke="#eef5f3" stroke-width="2" stroke-linecap="round"
+          d="M 42.5 48 C 46 45 48 41 48 37"/>
+
+        <!-- Mouth opening (background-colored notch that smoothly opens/closes) -->
+        <g class="brand__mouth">
+          <path fill="#0e615c" d="M 83 58.2 L 75 59.5 C 71.5 60 69.8 60.8 69.8 61.6 C 69.8 62.6 71.5 64.2 75.2 65.4 L 83 66.8 Z"/>
+          <path fill="none" stroke="#0d2b3f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M 78.2 58.8 C 74.5 59.6 70.2 60.4 70.2 61.6 C 70.2 62.9 74 64.8 78.2 66"/>
+        </g>
+
+        <!-- Eyebrow -->
+        <path class="brand__brow" fill="none" stroke="#0d2b3f" stroke-width="2.6" stroke-linecap="round"
+          d="M 59 41.2 C 60.8 37.8 63.8 36.8 67.5 37.1"/>
+
+        <!-- Closed eye (always stays closed) -->
+        <path class="brand__eye" fill="none" stroke="#0d2b3f" stroke-width="2.7" stroke-linecap="round"
+          d="M 61.8 48.3 C 64.6 49.4 67.4 48.5 69.2 46.2"/>
+      </g>
+
+      <!-- Shirt / shoulders (anchors the portrait at the bottom) -->
+      <path fill="#319f9e" stroke="#0d2b3f" stroke-width="2.8" stroke-linejoin="round"
+        d="M 10 98
+           C 20 88 33 87 43 91
+           C 48 93 52 96 55.5 97.5
+           C 58.5 98.5 60.5 97 60.5 95
+           C 65.5 97 71.5 103.5 75.5 114
+           L 77 122 L 10 122 Z"/>
+
+      <!-- Exhaled air streams & main puff -->
+      <g class="brand__puff">
+        <!-- Upper air stream line -->
+        <path class="brand__stream brand__stream--top" fill="none" stroke="#cee7de" stroke-width="2.6" stroke-linecap="round"
+          d="M 80.5 59.5 C 84.5 58 87.5 55.5 90.2 52.2"/>
+        <!-- Lower air stream line -->
+        <path class="brand__stream brand__stream--bottom" fill="none" stroke="#cee7de" stroke-width="2.4" stroke-linecap="round"
+          d="M 82 67.5 C 85 69 86.8 70.8 88 73"/>
+        <!-- Main breath cloud -->
+        <path fill="#cee7de"
+          d="M 79 62.6
+             C 86 62 91.5 59.5 95 55.2
+             C 98.2 51.2 103 49.5 107.8 50.6
+             C 113.5 52 116.2 57.5 114.6 63
+             C 113.6 66 111.5 67.8 109.2 68.5
+             C 109.4 71.8 106.4 75 101.8 75
+             C 96.5 75 93 71.8 90.8 68.2
+             C 88.2 65.2 84.2 63.8 79 63.6 Z"/>
+        <!-- Cloud top highlight -->
+        <path fill="none" stroke="#fefdfd" stroke-width="2.2" stroke-linecap="round"
+          d="M 98.5 56.5 C 100.5 53.6 103.8 52.2 107.2 52.5"/>
+      </g>
+
+      <!-- Floating bubbles -->
+      <g class="brand__bubble brand__bubble--1">
+        <circle cx="99.5" cy="34.5" r="6.7" fill="#cee7de"/>
+        <path fill="none" stroke="#fefdfd" stroke-width="2.1" stroke-linecap="round"
+          d="M 96 32.5 C 96.6 30.8 98 29.8 99.8 29.8"/>
+      </g>
+      <g class="brand__bubble brand__bubble--2">
+        <circle cx="94.5" cy="46" r="3.1" fill="#cee7de"/>
+        <circle cx="93.6" cy="44.9" r="0.9" fill="#fefdfd"/>
+      </g>
+      <g class="brand__bubble brand__bubble--3">
+        <circle cx="107" cy="44" r="2.6" fill="#cee7de"/>
+        <circle cx="106.3" cy="43.1" r="0.8" fill="#fefdfd"/>
+      </g>
+    </g>
+  </svg>
+</span>

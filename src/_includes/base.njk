@@ -117,22 +117,7 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="/">
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 120 120" width="40" height="40" aria-hidden="true" focusable="false">
-            <image href="/assets/img/logo.png?v=3" width="120" height="120" aria-hidden="true"></image>
-            <g class="brand__face-animation">
-              <ellipse class="brand__eye-cover" cx="64.5" cy="38.5" rx="8.1" ry="5.1"></ellipse>
-              <path class="brand__eye" d="M61 39.5 Q64.7 36.8 68.6 38.9"></path>
-              <ellipse class="brand__mouth-cover" cx="66.4" cy="48.1" rx="6.4" ry="5"></ellipse>
-              <ellipse class="brand__mouth" cx="66.8" cy="48.1" rx="4.1" ry="1.9"></ellipse>
-            </g>
-            <g class="brand__breath">
-              <circle class="brand__breath-dot brand__breath-dot--one" cx="78" cy="49" r="2.2"></circle>
-              <circle class="brand__breath-dot brand__breath-dot--two" cx="82" cy="47" r="1.7"></circle>
-              <circle class="brand__breath-dot brand__breath-dot--three" cx="86" cy="45" r="1.3"></circle>
-            </g>
-          </svg>
-        </span>
+        {% include "partials/logo.njk" %}
         <span class="brand__text">
           <span class="brand__name">No&nbsp;Burp</span>
           <span class="brand__sub">RCPD resources</span>
