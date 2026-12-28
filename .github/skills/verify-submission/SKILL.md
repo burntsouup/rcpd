@@ -25,11 +25,17 @@ The input is one or more pasted form submissions (`feedback_type`, `doctor`,
 - Confirm the doctor is real and currently practising, preferably from an
   official page. A missing or broken `official_profile` isn't a reason to
   reject: find one yourself.
-- Note any public R-CPD evidence, but don't require it.
+- Always search the web for evidence that they treat R-CPD: clinic and hospital
+  pages, published papers and patient community posts. Search in the local
+  language too (for example the local terms for "can't burp").
 
 ## 2. Decide
 
-For a suggestion, once the doctor is confirmed real and practising:
+For a suggestion, once the doctor is confirmed real and practising: if a public
+clinic or hospital page, the doctor's own site or a published paper shows that
+they treat R-CPD, add them, whoever submitted the form. Authorship of general
+R-CPD research isn't enough on its own. Without that evidence, go by who is
+making the claim:
 
 | Who says they treat R-CPD | Action |
 | --- | --- |
