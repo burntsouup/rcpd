@@ -67,7 +67,7 @@ function structuredList(entry) {
       "@type": "ItemList",
       "@id": `${site.url}${entry.url}#doctors`,
       name: `RCPD doctor locations in ${entry.place}`,
-      description: `Regional RCPD doctor directories across ${entry.place}. Listings are patient reports, not endorsements.`,
+      description: `Regional RCPD doctor directories across ${entry.place}. Listings are community reports, not endorsements.`,
       numberOfItems: entry.subdivisions.length,
       itemListElement: entry.subdivisions.map((sub, i) => ({
         "@type": "ListItem",

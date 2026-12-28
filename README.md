@@ -78,11 +78,12 @@ clinician:
 | `Additional Search Keywords` | Extra terms the search box matches (local-language names, nearby cities) |
 | `Last Checked` | Date someone last confirmed the listing |
 
-**What gets a doctor listed:** a current, verifiable practice, plus evidence
-that they treat RCPD. That can be an RCPD page on their clinic or hospital
-site, a published paper, or a direct report from a patient they treated. A
-single map pin or a research authorship on its own isn't enough. Listings that
-turn out to have no support are removed.
+**What gets a doctor listed:** a current, verifiable practice, plus someone
+saying they treat RCPD. That can be an RCPD page on their clinic or hospital
+site, a published paper, or a suggestion from a patient, the clinician or
+another site visitor, which we take in good faith. A single map pin or a
+research authorship on its own isn't enough. Listings that turn out to be wrong
+are corrected or removed.
 
 ### Keeping it honest (automatically)
 
