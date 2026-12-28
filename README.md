@@ -80,10 +80,10 @@ clinician:
 
 **What gets a doctor listed:** a current, verifiable practice, plus someone
 saying they treat RCPD. That can be an RCPD page on their clinic or hospital
-site, a published paper, or a suggestion from a patient, the clinician or
-another site visitor, which we take in good faith. A single map pin or a
-research authorship on its own isn't enough. Listings that turn out to be wrong
-are corrected or removed.
+site, a published paper, or a report from a patient they treated or from the
+clinician, which we take in good faith. Secondhand reputation, a single map pin
+or a research authorship on its own isn't enough. Listings that turn out to be
+wrong are corrected or removed.
 
 ### Keeping it honest (automatically)
 
@@ -143,6 +143,10 @@ Use the **Suggest a doctor** button on the
 [directory page](https://noburp.info/find-a-doctor.html). Corrections are just as
 welcome as additions: a doctor who has moved, retired, or doesn't treat RCPD is
 exactly what keeps the list useful.
+
+Maintainer: in Copilot chat, type `/verify-submission` and paste the form
+submission. The steps are in
+[`.github/skills/verify-submission`](.github/skills/verify-submission/SKILL.md).
 
 If you're reading the code and spot a bug, an issue or pull request is welcome.
 
